@@ -1,14 +1,7 @@
 {
   "_note": "What the donkey plays. Write a dance (headbob), or a dance wearing props (headbob+sunglasses, up to 12 lines). Then: don re-render  (bakes anything new), don play --dev  (sends it to the bench) or don play --prod  (sends it to the real one). An empty play list means deliberate silence (sad donkey). Remove the play key entirely to play everything on the card. The firmware ignores this note. How-to: docs/HOW-TO.md",
   "play": [
-    "cripwalk",
-    "headbob",
-    "kickstomp",
-    "kickstomp_party",
-    "cripwalk+rose",
     "headbob+headphones",
-    "kickstomp+cowboy_hat+sunglasses",
-    "headbob+flower_crown",
-    "cripwalk+heart_balloon"
+    "cripwalk+rose"
   ]
 }
