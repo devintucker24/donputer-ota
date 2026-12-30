@@ -1,12 +1,73 @@
 {
-  "seq": 4,
-  "issued": 1788934414,
+  "seq": 5,
+  "issued": 1798655744,
   "target": "all",
-  "content": [],
+  "content": [
+    {
+      "name": "cripwalk.don",
+      "url": "content/cripwalk.don",
+      "size": 538556,
+      "sha256": "5a0506007c6aecf438932dbadd1df1a01d48a36fceb15abe2be907d896478486"
+    },
+    {
+      "name": "cripwalk+heart_balloon.don",
+      "url": "content/cripwalk%2Bheart_balloon.don",
+      "size": 559189,
+      "sha256": "c19e7b3358207302393e11a26dfe4bf7f46c9e1f9873995e07ee49beeddff18a"
+    },
+    {
+      "name": "cripwalk+rose.don",
+      "url": "content/cripwalk%2Brose.don",
+      "size": 546916,
+      "sha256": "17e585c036d528cb907de8a748667f30d60c7a5e9a947e371b843f3cb868420c"
+    },
+    {
+      "name": "headbob.don",
+      "url": "content/headbob.don",
+      "size": 717327,
+      "sha256": "e3e444deba8d9b6611a98f68964741fc6bd29d2d7cf205bf7f3a9390129fe567"
+    },
+    {
+      "name": "headbob+flower_crown.don",
+      "url": "content/headbob%2Bflower_crown.don",
+      "size": 720076,
+      "sha256": "5de54eb394d2156f84c433c0f07cdc63810c1099624214d9ed414a71646af453"
+    },
+    {
+      "name": "headbob+headphones.don",
+      "url": "content/headbob%2Bheadphones.don",
+      "size": 718596,
+      "sha256": "7cad3f2b912df7016e29ece39e6f61bece20e096ddd9ca9e7dae5155ff186453"
+    },
+    {
+      "name": "kickstomp_party.don",
+      "url": "content/kickstomp_party.don",
+      "size": 911199,
+      "sha256": "40069d0bad8b084cf1b6d21d479816c06c5e324bd5f1e37d07d9eed55123c57a"
+    },
+    {
+      "name": "kickstomp.don",
+      "url": "content/kickstomp.don",
+      "size": 903034,
+      "sha256": "13d4c2eefd2cf51669ece44a687562376b611cca520d30e3d7ff667ef7613073"
+    },
+    {
+      "name": "kickstomp+cowboy_hat+sunglasses.don",
+      "url": "content/kickstomp%2Bcowboy_hat%2Bsunglasses.don",
+      "size": 932439,
+      "sha256": "57b7002c441a13e6382935d18020c2ba7f6df3ab6002b01670bf4cae3b71ebc9"
+    },
+    {
+      "name": "playlist.json",
+      "url": "content/playlist.json",
+      "size": 664,
+      "sha256": "dce880d0b71391976a48b9ddfbf7cc39e8b2aa5d693d1595bdbb45a32bdcbc15"
+    }
+  ],
   "firmware": {
-    "version": "0.5.5",
-    "url": "firmware-0.5.5.bin",
-    "size": 2232224,
-    "sha256": "71d4d252a601de82fde9d861ecf8ed63f111d12affd55e43a9f24760a1744440"
+    "version": "0.6.0",
+    "url": "firmware-0.6.0.bin",
+    "size": 2232144,
+    "sha256": "c0c61b1633a8b0747bad7c85fe00cd1b512d2ab99d9cb19862933a55a2cbe099"
   }
 }
