@@ -1,0 +1,240 @@
+# This belongs in the public donputer-ota repository, as .github/workflows/release.yml.
+# tools/release/setup.sh puts it there; in the DonPuter repository it is only kept.
+#
+# Actions, Release, Run workflow. It builds the newest version, tests it, and asks for your
+# Approve twice: for the DonPuters with early updates on, and days later for everyone. The
+# signing key is only given to a job after that. How to use it: tools/release/README.md.
+#
+# The approval is the environment "release" with you as required reviewer. For a private
+# repository that is not to be had without Enterprise, which is why this is here and not beside
+# the source: https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments
+name: Release
+run-name: Release ${{ inputs.tag || 'the newest version' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Leave empty for the newest version"
+        required: false
+        default: ""
+      tenth:
+        description: "Ask me for a tenth of everyone first"
+        type: boolean
+        default: false
+      bridge:
+        description: "Also for a DonPuter that still has 0.5 or 0.6 (once)"
+        type: boolean
+        default: false
+
+permissions: {}
+
+# A new run ends one that still waits for its Approve. Nothing is lost: it goes on where that was.
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+env:
+  SOURCE: devintucker24/DonPuter
+
+jobs:
+  # Which version, and what is still to do for it.
+  what:
+    runs-on: ubuntu-latest
+    environment: build
+    permissions: &read
+      contents: read
+    outputs:
+      version: ${{ steps.what.outputs.version }}
+      commit: ${{ steps.what.outputs.commit }}
+      early: ${{ steps.what.outputs.early }}
+      everyone: ${{ steps.what.outputs.everyone }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: ${{ env.SOURCE }}
+          ref: main
+          ssh-key: ${{ secrets.SOURCE_KEY }}
+          persist-credentials: false
+          fetch-depth: 0
+          path: source
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: .github      # and what lies in the root: the lists
+          path: ota
+      - name: Which version
+        id: what
+        env:
+          TAG: ${{ inputs.tag }}
+        run: source/tools/release/what.sh source ota
+
+  # Everything that runs other people's code is here, and nothing secret but a key that can
+  # read the source.
+  build:
+    needs: what
+    if: needs.what.outputs.early == 'true'
+    runs-on: ubuntu-latest
+    environment: build
+    permissions: *read
+    outputs:
+      sums: ${{ steps.made.outputs.sums }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: ${{ env.SOURCE }}
+          ref: ${{ needs.what.outputs.commit }}
+          ssh-key: ${{ secrets.SOURCE_KEY }}
+          persist-credentials: false
+          path: source
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |       # the pictures of the last release, and early.json in the root
+            pictures
+            content/stage
+          path: ota
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          package-manager-cache: false      # what is signed later is not built from a cache
+          node-version: "22"
+      - name: What the build and the tests need
+        run: |
+          pip install -r source/tools/release/packages.txt
+          npm ci --prefix source/server
+      # First: it also fetches the libraries that the tests need.
+      - name: Build the firmware
+        run: pio run -d source -e donputer
+      # A suite that cannot run here stops the release.
+      - name: All tests
+        run: DON_ALL=1 source/test_host/run.sh
+      - name: The scene pictures, if they are not those of the last release
+        run: source/tools/don pictures ota
+      - name: What came out
+        id: made
+        run: |
+          mkdir built
+          cp source/.pio/build/donputer/firmware.bin built/
+          [ ! -f source/render/stage/stage.idx ] || cp -R source/render/stage built/stage
+          (cd built && find . -type f ! -name SHA256SUMS | sort | xargs sha256sum > SHA256SUMS)
+          echo "sums=$(sha256sum < built/SHA256SUMS | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "Built and tested. The firmware is \`$(sha256sum < built/firmware.bin | cut -d' ' -f1)\`." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: built
+          path: built
+          if-no-files-found: error
+
+  # From here on: git, openssl and what is in tools/ of that same commit, nothing else.
+  early:
+    name: For early ones
+    needs: [what, build]
+    runs-on: ubuntu-latest
+    environment: release
+    permissions: &put
+      contents: write
+      pages: write
+    env: &env
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.what.outputs.version }}
+    steps:
+      - &ota
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: main
+          path: ota
+      - &source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: ${{ env.SOURCE }}
+          ref: ${{ needs.what.outputs.commit }}
+          ssh-key: ${{ secrets.SOURCE_KEY }}
+          persist-credentials: false
+          path: source
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: built
+          path: built
+      - name: It is what was built
+        env:
+          SUMS: ${{ needs.build.outputs.sums }}
+        run: |
+          echo "$SUMS  built/SHA256SUMS" | sha256sum -c
+          cd built && sha256sum -c --quiet SHA256SUMS
+      - name: Sign, for early ones
+        env:
+          KEY: ${{ secrets.OTA_SIGNING_KEY }}
+        run: |
+          pictures=()
+          [ ! -f built/stage/stage.idx ] || pictures=(--content built/stage/*.stg built/stage/stage.idx)
+          source/tools/release/sign.sh early --out ota --firmware built/firmware.bin \
+            --version "$VERSION" --dances source/assets/dances "${pictures[@]}" --again
+      - run: source/tools/release/put.sh ota early.json "$VERSION early"
+      - run: source/tools/release/record.sh ota source/CHANGELOG.md "$VERSION" early
+      - name: What now
+        run: |
+          echo "**$VERSION** is out for early ones. In the app: your DonPuter, Updates, Check for updates." >> "$GITHUB_STEP_SUMMARY"
+          echo "Use it for a day or two. Then come back to this page: Review deployments, Approve and deploy." >> "$GITHUB_STEP_SUMMARY"
+
+  # Only when the box was ticked.
+  tenth:
+    name: For a tenth of everyone
+    needs: [what, build, early]
+    if: ${{ !cancelled() && inputs.tenth && needs.what.outputs.everyone == 'true' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    runs-on: ubuntu-latest
+    environment: release
+    permissions: *put
+    env: *env
+    steps: &everyone
+      - *ota
+      - *source
+      - name: How it is going so far
+        env:
+          RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: python3 source/tools/release/fleet.py ota/early.json --approved
+      - name: Sign, for everyone or some of them
+        env:
+          KEY: ${{ secrets.OTA_SIGNING_KEY }}
+          SHARE: ${{ github.job == 'tenth' && '10' || '100' }}
+        run: |
+          source/tools/release/sign.sh all --out ota --version "$VERSION" --share "$SHARE" --straight --again
+      - run: source/tools/release/put.sh ota all.json "$VERSION $GITHUB_JOB"
+      - run: source/tools/release/record.sh ota source/CHANGELOG.md "$VERSION" "$([ "$GITHUB_JOB" = tenth ] && echo early || echo all)"
+      - run: echo "**$VERSION** is out ($GITHUB_JOB). They get it within a day." >> "$GITHUB_STEP_SUMMARY"
+
+  # Not when something before it failed or was refused. What was not needed counts as done.
+  everyone:
+    name: For everyone
+    needs: [what, build, early, tenth]
+    if: ${{ !cancelled() && needs.what.outputs.everyone == 'true' && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    runs-on: ubuntu-latest
+    environment: release
+    permissions: *put
+    env: *env
+    steps: *everyone
+
+  # Only when the box was ticked. Firmware 0.5 and 0.6 read lists of their own: docs/ota.md.
+  bridge:
+    name: For 0.5 and 0.6
+    needs: [what, build, early, tenth, everyone]
+    if: ${{ !cancelled() && inputs.bridge && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    runs-on: ubuntu-latest
+    environment: release
+    permissions: *put
+    env: *env
+    steps:
+      - *ota
+      - *source
+      - name: Sign what everyone has, for them
+        env:
+          KEY: ${{ secrets.OTA_SIGNING_KEY }}
+        run: |
+          source/tools/release/sign.sh bridge --out ota dev
+          source/tools/release/sign.sh bridge --out ota root
+      - run: source/tools/release/put.sh ota manifest.json "$VERSION bridge"
+      - run: echo "Out for 0.5 and 0.6 too. They take it within a day. Whoever has one should not unplug it that day." >> "$GITHUB_STEP_SUMMARY"
