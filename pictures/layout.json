@@ -1,0 +1,556 @@
+{
+ "sets": [
+  [
+   "headbob",
+   "headbob_in",
+   "cripwalk",
+   "cripwalk_in",
+   "kickstomp",
+   "kickstomp_in",
+   "twirl",
+   "stand_up",
+   "stand_up_in",
+   "doze",
+   "nuzzle",
+   "nuzzle_in",
+   "walk0",
+   "go0",
+   "halt0",
+   "left0",
+   "right0",
+   "walk1",
+   "go1",
+   "halt1",
+   "left1",
+   "right1",
+   "walk2",
+   "go2",
+   "halt2",
+   "left2",
+   "right2",
+   "walk3",
+   "go3",
+   "halt3",
+   "left3",
+   "right3",
+   "walk4",
+   "go4",
+   "halt4",
+   "left4",
+   "right4",
+   "walk5",
+   "go5",
+   "halt5",
+   "left5",
+   "right5",
+   "walk6",
+   "go6",
+   "halt6",
+   "left6",
+   "right6",
+   "walk7",
+   "go7",
+   "halt7",
+   "left7",
+   "right7",
+   "run0",
+   "ease0",
+   "run2",
+   "run6",
+   "ease2",
+   "ease6",
+   "lie_down",
+   "asleep",
+   "lie_down_in",
+   "row",
+   "munch",
+   "munch_in",
+   "turn0",
+   "turn1",
+   "turn2",
+   "turn3",
+   "turn4",
+   "turn5",
+   "turn6",
+   "turn7",
+   "idle",
+   "look",
+   "shake",
+   "shimmy",
+   "shimmy_in",
+   "twostep",
+   "twostep_in",
+   "strut",
+   "strut_in",
+   "jig",
+   "jig_in",
+   "sway",
+   "sway_in",
+   "rockout",
+   "rockout_in",
+   "bow",
+   "kiss",
+   "yawn",
+   "stretch",
+   "paw",
+   "sneeze",
+   "hop",
+   "glance",
+   "sniff",
+   "boop",
+   "gaze4",
+   "over6",
+   "trot0",
+   "trot_ease0",
+   "trot2",
+   "trot_ease2",
+   "trot6",
+   "trot_ease6",
+   "bound0",
+   "bound_ease0",
+   "bound2",
+   "bound_ease2",
+   "bound6",
+   "bound_ease6"
+  ]
+ ],
+ "files": [
+  {
+   "name": "him-1",
+   "sets": [
+    0
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  {
+   "name": "boiler_suit",
+   "sets": [
+    0
+   ],
+   "layers": [
+    "boiler_suit"
+   ]
+  },
+  {
+   "name": "captain_jacket",
+   "sets": [
+    0
+   ],
+   "layers": [
+    "captain_jacket"
+   ]
+  },
+  {
+   "name": "dress",
+   "sets": [
+    0
+   ],
+   "layers": [
+    "dress"
+   ]
+  },
+  {
+   "name": "raincoat",
+   "sets": [
+    0
+   ],
+   "layers": [
+    "raincoat"
+   ]
+  },
+  {
+   "name": "safety_vest",
+   "sets": [
+    0
+   ],
+   "layers": [
+    "safety_vest"
+   ]
+  },
+  {
+   "name": "space_helmet",
+   "sets": [
+    0
+   ],
+   "layers": [
+    "space_helmet"
+   ]
+  },
+  {
+   "name": "tux",
+   "sets": [
+    0
+   ],
+   "layers": [
+    "tux"
+   ]
+  },
+  {
+   "name": "veil",
+   "sets": [
+    0
+   ],
+   "layers": [
+    "veil"
+   ]
+  },
+  {
+   "name": "wear-1",
+   "sets": [
+    0
+   ],
+   "layers": [
+    "scarf",
+    "beanie",
+    "party_hat"
+   ]
+  },
+  {
+   "name": "wear-2",
+   "sets": [
+    0
+   ],
+   "layers": [
+    "chef_hat",
+    "hard_hat",
+    "souwester",
+    "top_hat"
+   ]
+  },
+  {
+   "name": "wear-3",
+   "sets": [
+    0
+   ],
+   "layers": [
+    "bow_tie",
+    "captain_cap",
+    "nightcap",
+    "santa_hat",
+    "rose"
+   ]
+  },
+  {
+   "name": "wear-4",
+   "sets": [
+    0
+   ],
+   "layers": [
+    "headphones",
+    "sunglasses",
+    "cowboy_hat",
+    "flower_crown",
+    "sailor_hat",
+    "heart_balloon"
+   ]
+  }
+ ],
+ "made": {
+  "him-1": {
+   "key": "164babd7ce189599e09fc547",
+   "file": "him-1.d97b2ba5.stg"
+  },
+  "boiler_suit": {
+   "key": "f5b673e1f8dcef6f5fce8634",
+   "file": "boiler_suit.0947306a.stg"
+  },
+  "captain_jacket": {
+   "key": "af7ca152c80fa569f6e551a7",
+   "file": "captain_jacket.89e376bf.stg"
+  },
+  "dress": {
+   "key": "66e542e2121f8541404949d6",
+   "file": "dress.6161d635.stg"
+  },
+  "raincoat": {
+   "key": "13de85f62eb6f4523989c83d",
+   "file": "raincoat.74192be5.stg"
+  },
+  "safety_vest": {
+   "key": "6ebe49d71c431dd855894732",
+   "file": "safety_vest.05109ab9.stg"
+  },
+  "space_helmet": {
+   "key": "3af965f89c3df1ce6ce419d6",
+   "file": "space_helmet.ae5f7056.stg"
+  },
+  "tux": {
+   "key": "972890e7e2b2fdde5fcf91fd",
+   "file": "tux.1e7a3c4c.stg"
+  },
+  "veil": {
+   "key": "d93e920f3bf9ed40fb4cd4bb",
+   "file": "veil.944c1579.stg"
+  },
+  "wear-1": {
+   "key": "0cebc31f49227b09d338ad6f",
+   "file": "wear-1.04a42dd2.stg"
+  },
+  "wear-2": {
+   "key": "2c1c0b931622788538a82bb8",
+   "file": "wear-2.699315d5.stg"
+  },
+  "wear-3": {
+   "key": "323ff334720c33519fc75e22",
+   "file": "wear-3.23efbec7.stg"
+  },
+  "wear-4": {
+   "key": "e6b7e882bcc89a10d5d0101a",
+   "file": "wear-4.b1412f70.stg"
+  },
+  "places": {
+   "key": "6f3936e04be198b0e18f1af1",
+   "file": "places.6914887f.stg",
+   "pic": {
+    "bedroom": {
+     "pic": [
+      0,
+      329728,
+      179506624
+     ],
+     "front": [
+      89,
+      266,
+      178,
+      68,
+      329728,
+      12104,
+      1846380658
+     ]
+    },
+    "sunrise": {
+     "pic": [
+      341832,
+      329728,
+      3991951077
+     ],
+     "front": [
+      89,
+      266,
+      178,
+      68,
+      671560,
+      12104,
+      1846380658
+     ]
+    },
+    "party": {
+     "pic": [
+      683664,
+      329728,
+      3826365680
+     ],
+     "front": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "valentine": {
+     "pic": [
+      1013392,
+      329728,
+      792473253
+     ],
+     "front": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "wedding": {
+     "pic": [
+      1343120,
+      329728,
+      1477447175
+     ],
+     "front": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "sea": {
+     "pic": [
+      1672848,
+      329728,
+      1517901909
+     ],
+     "front": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "harbor": {
+     "pic": [
+      2002576,
+      329728,
+      755102796
+     ],
+     "front": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "meadow": {
+     "pic": [
+      2332304,
+      329728,
+      1258437152
+     ],
+     "front": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "christmas": {
+     "pic": [
+      2662032,
+      329728,
+      2353474415
+     ],
+     "front": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "bridge": {
+     "pic": [
+      2991760,
+      329728,
+      1382736478
+     ],
+     "front": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "engine": {
+     "pic": [
+      3321488,
+      329728,
+      260228877
+     ],
+     "front": [
+      7,
+      309,
+      36,
+      42,
+      3651216,
+      1512,
+      639324343
+     ]
+    },
+    "kitchen": {
+     "pic": [
+      3652728,
+      329728,
+      4083646012
+     ],
+     "front": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "beach": {
+     "pic": [
+      3982456,
+      329728,
+      3695543200
+     ],
+     "front": [
+      69,
+      314,
+      29,
+      41,
+      4312184,
+      1189,
+      4070741128
+     ]
+    },
+    "snow": {
+     "pic": [
+      4313376,
+      329728,
+      2612962939
+     ],
+     "front": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "moon": {
+     "pic": [
+      4643104,
+      329728,
+      1448756516
+     ],
+     "front": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "art": [
+    "6865617274000000000000000000000001003000300018001800000020e14b0000090000cd84b398",
+    "7a00000000000000000000000000000001003000300018002400000020ea4b00000900005e4b25dd",
+    "656e76656c6f706500000000000000000400a000820050003700000020f34b0000450100ba7eb643",
+    "686f6d650000000000000000000000000400d40079006a007900000020384d00d09001008ef4c0a0"
+   ]
+  }
+ }
+}
